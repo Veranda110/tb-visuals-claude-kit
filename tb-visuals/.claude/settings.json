@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(**/01_raw/**)",
+      "Bash(rm:*)",
+      "Bash(rmdir:*)",
+      "Bash(del:*)",
+      "Bash(format:*)",
+      "Bash(diskutil:*)",
+      "PowerShell(Remove-Item:*)",
+      "PowerShell(Format-Volume:*)",
+      "PowerShell(Clear-Disk:*)",
+      "PowerShell(rm:*)",
+      "PowerShell(del:*)",
+      "PowerShell(ri:*)",
+      "PowerShell(rd:*)",
+      "PowerShell(rmdir:*)",
+      "PowerShell(erase:*)"
+    ]
+  }
+}
