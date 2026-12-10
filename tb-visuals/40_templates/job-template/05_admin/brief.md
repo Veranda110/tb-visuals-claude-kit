@@ -1,30 +1,41 @@
 # Brief: <job_id>
 
-- Client / contact: 
-- Address / project: 
-- Shoot date + time: 
-- Job type: (residential / commercial / development / accommodation / ad-social / fpv)
-- Language of delivery: NL / EN / both
-- Deliverables agreed:
-  - Photos: 
-  - Video: 
-  - Drone / FPV: 
-  - Social cuts (9:16): 
-- Due date: 
-- Usage rights agreed: (makelaar listing only / client marketing / paid ads / exclusive)
-- Access: (keys, occupants present, pets, parking, drone zone check done: yes/no)
-- Special: (rooms to skip, items to hide, staging yes/no)
+- Type: wedding / real estate / commercial / fpv
+- Couple or client:
+- Date:
+- Second shooter / assistant + their cameras:
+- Publication consent (portfolio/socials): yes / no / ask per item
 
-## Shot list (default for residential, edit per job)
+## Timeline of the day (used to tag day parts from capture time)
 
-1. Voorgevel (front), straight + 3/4
-2. Achtergevel + tuin
-3. Woonkamer (2-3 angles)
-4. Keuken (2 angles + detail)
-5. Eethoek
-6. Slaapkamers (1-2 each)
-7. Badkamer(s)
-8. Overloop / hal / entree
-9. Bijkeuken, berging, garage, carport
-10. Details (materials, light, view)
-11. Drone: overview, plot boundaries, surroundings
+| Time | Day part | Location |
+|---|---|---|
+| 10:00 | voorbereiding | |
+| 13:00 | first-look | |
+| 14:00 | ceremonie | |
+| 15:00 | receptie | |
+| 16:00 | groepsfoto / shoot | |
+| 18:00 | diner + speeches | |
+| 21:00 | openingsdans + feest | |
+
+## Must-have moments
+
+- intocht, geloften (vows), ringen, kus, uittocht
+- speeches: who, roughly when
+- openingsdans, taart
+- family/group photo list:
+
+## No-film / no-photo list (guests who don't want to be filmed or photographed)
+
+-
+
+## Deliverables
+
+- Highlight film (length): / Ceremony full: / Speeches full: / Teaser 9:16:
+- Photos: ~count, gallery platform:
+- Delivery date:
+- Music licence:
+
+## Real estate / commercial jobs instead
+
+- Address / project, agreed photos/video/drone, shot list

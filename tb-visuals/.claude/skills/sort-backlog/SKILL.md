@@ -19,9 +19,9 @@ Report: total GB, files per type/device, date range, duplicates (same hash), fil
 
 ## 2. Propose jobs
 
-Cluster by date (gap > {{6}} h = new cluster) + device + original folder name + GPS (same place). For each cluster propose a job_id (`YYYY-MM-DD_<client?>_<place?>`) and ask the user for the client/address where unknown. Unknown stays `onbekend`, never invented.
+Cluster by date (a wedding = one day, sometimes two; gap > {{6}} h = new cluster) + device + original folder name + GPS (same place). Second-shooter and recorder files of the same day belong to the same job. For each cluster propose a job_id (`YYYY-MM-DD_<client?>_<place?>`) and ask the user for the client/address where unknown. Unknown stays `onbekend`, never invented.
 Write `00_inbox/_backlog/plan_YYYY-MM-DD.csv`: `source_path,target_path,sha256,action(move|copy),reason`
-- target = `10_jobs/YYYY/<job_id>/01_raw/<foto|video|drone|audio>/<name>` (sidecars with their file); exports found in the backlog go to `03_export/`
+- target = `10_jobs/YYYY/<job_id>/01_raw/<video|foto|audio>/<device-code>/<name>` or `01_raw/drone/<name>` (device code from exiftool Model via `_system/gear.md`; unknown device = `onbekend`) (sidecars with their file); exports found in the backlog go to `03_export/`
 - Photo names: ask first whether these photos are already in a Lightroom catalog. Not in a catalog: target name per `_system/naming.md` (`YYYYMMDD-HHMMSS_<cam>_<nnnn>`, from EXIF; no capture time = keep the old name). In a catalog: keep the name (rename later inside Lightroom). Video always keeps its name
 - Same drive = `move`; other drive = `copy`
 - Duplicates: keep one, list the others under `00_inbox/_to-delete/` as proposal only

@@ -1,6 +1,6 @@
 # TB Visuals: Claude content library kit
 
-A ready-made folder structure and Claude skills for a real-estate photo/video/drone/FPV business. Claude sorts all content into one consistent structure, verifies it (checksums, decode test, sharpness, exposure, colour, consistency), labels it, finds the highlight moments in video, and reports back. Then you and Claude can find any shot.
+A ready-made folder structure and Claude skills for a wedding film + photo business (real estate and commercial on the side). Claude sorts all content into one consistent structure, verifies it (checksums, decode test, sharpness, exposure, colour, audio clipping and dropouts, multicam coverage), labels it, finds the key moments (vows, rings, kiss, speeches...) across all cameras, and reports back. Then you and Claude can find any moment.
 
 ## Start
 

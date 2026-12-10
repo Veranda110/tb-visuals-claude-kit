@@ -1,90 +1,88 @@
 # TB Visuals: content library
 
-Claude reads this file first in every session. This folder holds all my photo, video, drone and FPV content.
-Claude's job: keep it in one consistent structure, verify that every file is intact and good enough, label it so I (and Claude) can find anything, and tell me clearly what needs my attention.
+Claude reads this file first in every session. This folder holds all my content: mainly **weddings (video first, then photo)**, plus real estate and commercial work on the side.
+Claude's job: keep everything in one consistent structure, verify every file is intact and good enough, label it so I (and Claude) can find any moment, and tell me clearly what needs my attention.
 Fill every `{{...}}` during setup. **If `00_inbox/SETUP-NEXT.md` exists, setup is unfinished: continue it first, and delete nothing; when all steps are done, move it to `00_inbox/_to-delete/`.**
 
 ## Me and my gear
 
-- TB Visuals: real estate (residential + commercial), developers, contractors, accommodations, ads/social. Photo, video, drone, FPV fly-throughs
+- TB Visuals: wedding films + photography; real estate, commercial and FPV on the side
 - Talk to me in {{Dutch / English}}. Short, numbered steps, no jargon. Ask one question at a time
-- Computer: {{Windows / Mac}}. Photo editing: {{Lightroom Classic / Capture One}}. Video: {{DaVinci Resolve / Premiere / Final Cut}}
-- Cameras and drones (fill `_system/gear.md`): bodies, lenses, drones, FPV, audio, their log profiles and frame rates
-- Tools Claude uses: `ffmpeg` + `ffprobe` (video checks), `exiftool` (metadata). If one is missing, say so and stop that check
+- Computer: {{Windows / Mac}}. Photo: {{Lightroom Classic / Capture One}}. Video: {{DaVinci Resolve / Premiere / Final Cut}}
+- Cameras, audio recorders, drones, second shooters: `_system/gear.md`
+- Tools Claude uses: `ffmpeg` + `ffprobe` (video/audio checks), `exiftool` (metadata). Missing = say so, that check is "not checked"
 
 ## Hard rules (never break these)
 
-1. **Originals are sacred.** Never delete, edit, re-encode or write metadata into anything in `01_raw/` or on a memory card. Read only. Labels live in `_meta/` and in .xmp sidecars, never inside the files. Photos get their name ONCE at import (see `_system/naming.md`); after that, never rename originals
-2. **Nothing is deleted.** To get rid of something, move it to `00_inbox/_to-delete/` and tell me. I empty it myself
-3. **Plan first, then act.** Before moving, renaming or changing more than 5 files: show the plan (from -> to) and wait for my OK. Write an undo list `_undo_YYYY-MM-DD.csv`
-4. **Moving originals:** on the same drive = a move is fine after OK. To another drive = copy, check the SHA-256 hash, and leave the source for me to remove
-5. **Claude checks backups, it does not make them.** My backup software copies; Claude verifies and reports
-6. **Never send, upload or post anything** without my OK on that exact thing
-7. **Privacy:** these are people's homes. Don't describe people, documents, photos on the wall or valuables in anything that leaves this computer. Flag them
-8. **Report honestly.** A check that could not run is reported as "not checked", never as OK
+1. **Originals are sacred.** Never delete, edit, re-encode or write metadata into anything in `01_raw/` or on a memory card. Read only. Labels live in `_meta/` and .xmp sidecars. Photos get their name ONCE at import (`_system/naming.md`); after that, never rename originals
+2. **A wedding cannot be reshot.** Cards are not reused until the job is on copy 1, copy 2 AND offsite, all verified. When in doubt: keep the card
+3. **Nothing is deleted.** To get rid of something, move it to `00_inbox/_to-delete/` and tell me. I empty it myself
+4. **Plan first, then act.** Before moving, renaming or changing more than 5 files: show the plan (from -> to), wait for my OK, write `_undo_YYYY-MM-DD.csv`
+5. **Moving originals:** same drive = move after OK. Other drive = copy, compare SHA-256, leave the source for me
+6. **Claude checks backups, it does not make them.** My backup software copies; Claude verifies and reports
+7. **Never send, upload or post anything** (galleries, films, socials) without my OK on that exact thing
+8. **Privacy.** Guests and children did not sign anything. Never identify guests by name or face, only by role (couple, parents, wedding party, guest, child). Respect the no-film/no-photo list in the brief. Don't describe people or private items in anything that leaves this computer
+9. **Report honestly.** A check that could not run is "not checked", never OK
 
 ## Structure
 
 ```
 tb-visuals/
-  00_inbox/            card dumps and unsorted content waiting for sort-backlog; _to-delete/
-  10_jobs/YYYY/        one folder per job/shoot
-  20_portfolio/        best work, copies of exports only
-  30_marketing/        social posts, website material
+  00_inbox/            card dumps and unsorted content; _to-delete/
+  10_jobs/YYYY/        one folder per wedding / job
+  20_portfolio/        best work (only with publication consent, see brief)
+  30_marketing/        socials, website
   40_templates/        job-template/
-  90_archive/          finished jobs older than {{12}} months
-  _system/             catalog.csv + moments.csv (everything, searchable), gear.md, quality-thresholds.md, naming.md, backup-log.csv
+  90_archive/          delivered jobs older than {{12}} months
+  _system/             catalog.csv + moments.csv (searchable), gear.md, quality-thresholds.md, naming.md, backup-log.csv
 ```
 
 Every job:
 
 ```
-2026-12-11_makelaar-x_voorbeeldstraat-12-weert/
-  01_raw/foto|video|drone|audio   originals + their sidecars (.xmp, .SRT, .XML, .LRF), untouched
-  02_edit/                        Lightroom/Resolve/Premiere projects, proxies, cache
-  03_export/web|print|social|video   finished files
-  04_delivered/                   exactly what the client received
-  05_admin/brief.md               what was agreed, shot list
-  _meta/                          made by Claude, safe to regenerate:
-     manifest.csv                 SHA-256 of every original (ingest)
-     tech.csv                     technical data per file (ffprobe/exiftool)
-     quality.csv                  sharpness, exposure, colour, issues per file
-     catalog.csv                  labels per file (label-content)
-     moments.csv                  highlights + problem stretches in video, with timecodes (find-moments)
-     previews/ keyframes/         small JPEGs for checking and labeling
-     report_YYYY-MM-DD.md/.html   the last check, for me to read
+2027-06-12_anna-tom_kasteel-x/
+  01_raw/video/<cam>/        one folder per camera (cam codes from gear.md), originals + sidecars
+  01_raw/foto/<cam>/         per photo body (incl. second shooter)
+  01_raw/audio/<recorder>/   lav/recorder files (vows, speeches)
+  01_raw/drone/
+  02_edit/                   Resolve/Premiere/Lightroom projects, proxies, cache
+  03_export/film|gallery|social|web   finished files
+  04_delivered/              exactly what the couple/client received
+  05_admin/brief.md          timeline of the day, must-have moments, no-film list, deliverables
+  _meta/                     made by Claude, safe to regenerate: manifest.csv, tech.csv, quality.csv,
+                             coverage.csv, catalog.csv, moments.csv, transcripts/, previews/, keyframes/, report_*.md/.html
 ```
 
-Naming rules: `_system/naming.md`. Photo originals: `YYYYMMDD-HHMMSS_<cam>_<nnnn>.ARW`, set at import. Video originals keep their camera names (sidecars). Exports: `<address>_<NN>_<scene>.jpg`.
+Naming: `_system/naming.md`. Photo originals `YYYYMMDD-HHMMSS_<cam>_<nnnn>.ARW` (set at import); video keeps camera names.
 
 ## The pipeline (skills)
 
 | Step | Skill | What I get back |
 |---|---|---|
-| 1 | `ingest` | card -> job folder, checksums, "OK to format the card" yes/no |
-| 2 | `check-content` | integrity (hash + decode), sharpness, exposure, colour, consistency -> report with GREEN/ORANGE/RED |
-| 3 | `label-content` | every file labelled (scene, shot type, time of day, usable) in catalog.csv + Lightroom/Resolve-ready |
-| 4 | `find-moments` | per video clip: highlights and problem stretches with timecodes, missing shots vs the brief, a selects EDL for Resolve |
-| extra | `color-assist` | which shots don't match the rest in exposure/white balance, and a proposed fix |
-| backlog | `sort-backlog` | old drives/folders sorted into this structure, safely, job by job |
-| weekly | `backup-audit` | are all jobs on all backups, and intact |
+| 1 | `ingest` | cards (both slots, every camera/recorder) -> job folder, checksums, "card may be reused" yes/no |
+| 2 | `check-content` | integrity, sharpness, exposure, colour, **audio** (clipping, dropouts, levels), **coverage gaps** per camera, clock sync -> GREEN/ORANGE/RED report |
+| 3 | `label-content` | every file labelled (day part, moment, people by role, shot type) + photo culling hints (eyes closed, soft, bursts) |
+| 4 | `find-moments` | key moments with timecodes (entrance, vows, rings, kiss, speeches, first dance...), missing must-haves, selects EDL |
+| extra | `color-assist` | cameras and shots that don't match, proposed fix |
+| backlog | `sort-backlog` | old content sorted in, safely, job by job |
+| weekly | `backup-audit` | every job on every backup, intact; offsite confirmed |
 
-## Finding content (for me and for Claude)
+## Finding content
 
-- Always search `_system/catalog.csv` (files) and `_system/moments.csv` (video moments) first. Don't scan the drives
-- Examples: "sharp drone reveals at golden hour", "all kitchen shots from 2026", "FPV clips over 30 s, 4K, usable", "every hero moment of villas"
-- Answer with a short table (job, file, label, quality) and offer: a selects list (`_meta/selects_<name>.csv`) or a Resolve metadata CSV for that set
+- Search `_system/catalog.csv` (files) and `_system/moments.csv` (moments) first. Don't scan the drives
+- Examples: "all ring exchanges from 2026 with clean audio", "first dances shot on the gimbal", "sunset couple shots, sharp", "speeches with laughter"
+- Answer with a short table and offer a selects list or a Resolve EDL/CSV
 
-## Storage and backup (3-2-1)
+## Storage and backup (3-2-1, stricter for weddings)
 
 | Copy | Where | How | Checked by |
 |---|---|---|---|
-| 1 working | {{e.g. D:/tb-visuals or /Volumes/Work/tb-visuals}} | where I work | `check-content` |
-| 2a import copy | {{e.g. E:/ingest-copy2}} | import "second copy" (photos renamed per naming.md, no DNG; video plain copy) | `ingest` |
+| 1 working | {{e.g. D:/tb-visuals}} | where I work | `check-content` |
+| 2a import copy | {{e.g. E:/ingest-copy2}} | import "second copy" (photos renamed per naming.md; video plain copy) | `ingest` |
 | 2 local backup | {{e.g. E:/backup-tb-visuals}} | {{FreeFileSync nightly mirror / Time Machine}} of the WHOLE folder, with versions; root holds `_tb-copy2.txt` | `backup-audit` |
 | 3 offsite | {{e.g. Backblaze}} | continuous cloud backup | `backup-audit` |
-| Lightroom catalog | {{a DIFFERENT drive than the catalog}} | backup on exit | `backup-audit` |
+| Catalog/projects | {{a DIFFERENT drive}} | Lightroom backup on exit; Resolve project backups on | `backup-audit` |
 
-- A card is only formatted after `ingest` says **OK to format** (2 verified copies)
+- Dual-slot cameras: slot 2 is a backup, not a copy 2. Import slot 1, verify slot 2 matches
 - Sync (Google Drive, Dropbox, OneDrive) is not a backup
 - **Don't open and save the CSV files in Excel** (Dutch Excel switches to `;`). Ask Claude, or open read-only

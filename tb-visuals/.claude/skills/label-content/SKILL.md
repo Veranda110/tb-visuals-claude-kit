@@ -1,43 +1,41 @@
 ---
 name: label-content
-description: Label every photo and clip of a TB Visuals job (scene/room, shot type, camera movement, time of day, subject, usable) into _meta/catalog.csv and the global _system/catalog.csv, so the user and Claude can find any shot later; exports keywords for Lightroom and a metadata CSV for DaVinci Resolve. Use after check-content, or when the user says "label", "benoemen", "tag this job", "make it searchable".
+description: Label every photo and clip of a TB Visuals job (day part, moment, people by role, shot type, movement, light) into _meta/catalog.csv and the global _system/catalog.csv, add photo culling hints (eyes closed, soft, best of a burst), and export labels to Lightroom (XMP) and DaVinci Resolve (CSV). Use after check-content, or when asked "label", "benoemen", "tag this wedding", "help me cull".
 ---
 
 # Label content
 
-Claude looks at small previews (photos) and keyframes (video) to label them. Tell the user once: previews of clients' homes are shown to Claude (training is off).
+Claude looks at small previews and keyframes. Tell the user once: previews of the wedding/clients are shown to Claude (training is off). Never identify people by name or face; roles only.
 
 ## 1. Prepare
 
-- Photos: use `_meta/previews/` from check-content (make them if missing, 1024 px)
-- Video: keyframes into `_meta/keyframes/`: first frame + 1 every 5 s, max 6 per clip, 640 px:
-  `ffmpeg -i <clip> -vf "fps=1/5,scale=640:-1" -frames:v 6 _meta/keyframes/<clipname>_%02d.jpg`
-- Read `_meta/tech.csv` and `_meta/quality.csv` so labels and quality sit in one row. For video, reuse the contact sheets of `find-moments` if they exist
+- Photos: `_meta/previews/` (1024 px; make them if missing)
+- Video: reuse `find-moments` contact sheets if present, else keyframes: `ffmpeg -i <clip> -vf "fps=1/5,scale=640:-1" -frames:v 6 _meta/keyframes/<clip>_%02d.jpg`
+- Read `_meta/tech.csv` (day_part from the timeline) and `_meta/quality.csv`
 
 ## 2. Label -> `_meta/catalog.csv`
 
-`job_id,relative_path,type,device,date_taken,duration_s,resolution,fps,scene_nl,scene_en,shot_type,movement,time_of_day,subject,keywords,quality,usable,privacy_flags,notes`
+`job_id,relative_path,type,device,start_time,duration_s,resolution,fps,day_part,moment,people,shot_type,movement,light,keywords,quality,cull,usable,privacy_flags,notes`
 
-- scene: only words from `_system/naming.md`. Unsure = `check` + why in notes
-- shot_type: `wide`, `medium`, `detail`, `aerial-high`, `aerial-low`, `fpv-flythrough`, `interior-walkthrough`, `exterior-establishing`, `twilight`, `people`, `b-roll`
-- movement (video): `static`, `pan`, `tilt`, `push-in`, `pull-out`, `slide`, `orbit`, `reveal`, `top-down`, `fly-through`, `handheld`, `timelapse`, `hyperlapse`
-- time_of_day: `day`, `golden`, `blue-hour`, `night`, `overcast`
-- subject: short, e.g. `keuken met kookeiland`, `voorgevel met oprit`, `zwembad villa`
-- keywords: 5-10, in the delivery language(s)
-- quality: the verdict from quality.csv; usable: `yes` / `check` / `no` (no = RED in quality, or obviously a test/mis-fire)
-- privacy_flags: `person`, `face-in-photo-frame`, `document-or-screen`, `licence-plate`, `house-number-other-home`, `valuables`, `photographer-reflection`
+- day_part / moment / people: words from `_system/naming.md` (wedding lists; real estate scene words for property jobs). Unsure = `check`
+- people: roles only (`koppel`, `bruid`, `ouders`, `gast`, `kind`...)
+- shot_type: `wide`, `medium`, `close`, `detail`, `portrait`, `group`, `candid`, `aerial`, `establishing`
+- movement (video): `static`, `pan`, `tilt`, `push-in`, `pull-out`, `slide`, `orbit`, `gimbal-follow`, `handheld`, `drone-reveal`, `slowmo`
+- light: `daylight`, `golden`, `blue-hour`, `indoor`, `candle`, `party`, `flash`
+- cull (photos): `keep-candidate`, `eyes-closed`, `soft`, `duplicate-of:<file>`, `best-of-burst` (bursts = shots < 1 s apart of the same scene: suggest ONE best). The user decides; this is a hint
+- usable: `yes` / `check` / `no` (no = technical RED or a misfire only)
+- privacy_flags: `child`, `no-film-list` (matches someone the brief lists), `document-or-screen`, `licence-plate`
 
-Show the user a summary first: counts per scene and shot type, all `check` and privacy items. Corrections from the user win; remember them in notes.
+Show a summary first: counts per day part and moment, cull hints (how many eyes-closed/soft/duplicates), all `check` and privacy items. User corrections win.
 
 ## 3. Publish the labels
 
-1. Append/replace this job's rows in `_system/catalog.csv` (global index; same columns; replace = all rows of this job_id, never other jobs)
-2. **Lightroom (photos):** write keywords into the XMP sidecars only, never into RAW files: `exiftool -o %d%f.xmp` style or edit the existing `.xmp` next to the RAW, with `-overwrite_original` on the .xmp only. Then tell the user: Lightroom > select all > Metadata > Read Metadata from Files. For JPEG-only originals: do not write; give the keyword list instead
-3. **DaVinci Resolve (video):** write `_meta/resolve-metadata.csv` with columns `File Name,Keywords,Description,Scene,Shot,Comments` (File Name = exact clip file name). In Resolve: Media Pool > select clips > File > Import Metadata To > Media Pool, match by file name. First time: export a CSV from Resolve and check the header names match; adjust here if not
-4. Premiere / Final Cut: give the same CSV and say metadata import differs per app; don't write into the clips
+1. Replace this job's rows in `_system/catalog.csv` (never touch other jobs)
+2. Lightroom: keywords (day part, moment, people roles) and cull hints as a colour label or keyword `cull-<hint>` in the XMP sidecars only, never in RAW: `exiftool -o %d%f.xmp ...` for new sidecars, `-overwrite_original` on existing .xmp only. Then: Lightroom > select all > Metadata > Read Metadata from Files
+3. Resolve: `_meta/resolve-metadata.csv` with `File Name,Keywords,Description,Scene,Shot,Comments` (Scene = day part, Shot = moment). Media Pool > File > Import Metadata To > Media Pool, match by file name. First time: export a CSV from Resolve and align the headers
+4. Premiere / Final Cut: same CSV, import differs per app; never write into clips
 
 ## Never
 
-- Never write metadata into originals in `01_raw` (sidecar .xmp is OK, after the user's OK)
-- Never describe flagged privacy items in detail
-- Never mark something `usable=no` because of taste; only for technical or obvious reasons. Selects are the user's call
+- Never write into originals in `01_raw` (sidecar .xmp after OK is fine)
+- Never name or describe guests; never decide selects

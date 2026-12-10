@@ -1,1 +1,1 @@
-job_id,clip,in_s,out_s,in_tc,out_tc,duration_s,moment,scene,score_1_5,description,sharpness,motion,usable
+job_id,moment_id,device,clip,in_s,out_s,in_tc,out_tc,duration_s,moment,day_part,score_1_5,best_angle,audio_source,description,sharpness,motion,usable

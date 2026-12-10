@@ -1,44 +1,49 @@
 # Quality thresholds
 
-Defaults are a starting point. **Calibrate once** (README step): run `check-content` on 10 shots I call sharp and 10 I call soft, per camera, and set the numbers between the two groups.
+Defaults are a starting point. **Calibrate once**: run `check-content` on ~10 shots I call sharp and ~10 I call soft, per camera, and set the numbers between the groups. Same for audio: one clean and one bad recording.
 
-## Sharpness (ffmpeg `blurdetect`, HIGHER = SOFTER)
+## Sharpness (ffmpeg `blurdetect`, HIGHER = SOFTER; measure at 1600 px wide)
 
-Always measure on an image scaled to 1600 px wide, so scores compare across cameras.
-
-| Source | GREEN | ORANGE (check by eye) | RED (soft) |
+| Source | GREEN | ORANGE (check by eye) | RED |
 |---|---|---|---|
 | photo preview | < {{7}} | {{7-10}} | > {{10}} |
 | video (median of 1 frame/s) | < {{7}} | {{7-10}} | > {{10}} |
-| FPV / fast motion | < {{10}} | {{10-14}} | > {{14}} |
+| party / low light / fast motion | < {{10}} | {{10-14}} | > {{14}} |
 
-Tested 2026-12-10 on 1080p test footage: sharp 4.7, blurred (gaussian sigma 4) 13.9. Real footage differs: calibrate.
-Edge-poor scenes (white walls, sky, fog) give unreliable scores: mark ORANGE "check by eye", never RED on score alone.
+Tested on 1080p test footage: sharp 4.7, blurred 13.9. Calibrate on real footage. Edge-poor or deliberately dreamy shots (shallow focus, haze, sparklers): ORANGE at most, never RED on score alone.
 
-## Exposure (ffmpeg `signalstats`, 8-bit luma 0-255)
+## Exposure (ffmpeg `signalstats`, 8-bit luma)
 
-- Average luma (YAVG) below {{40}} = dark, above {{200}} = bright
-- Clipping: more than {{2}}% of frames with YHIGH >= 250 (highlights blown) or YLOW <= 5 (crushed)
-- **Log footage (S-Log3, D-Log M, ...) looks flat and bright by design:** skip exposure flags, only check clipping
-- **Bracketed photos:** judge the set (consecutive shots < {{2}} s apart with different exposure). Sharpness on the middle frame
+- YAVG below {{40}} dark, above {{200}} bright, except: party/night (dark is normal) and log footage (flat by design; only check clipping)
+- Clipping: more than {{2}}% of samples with YHIGH >= 250 (blown dress/sky) or YLOW <= 5
 
-## Colour consistency (ffmpeg `signalstats` UAVG / VAVG, neutral = ~128)
+## Colour
 
-- Per room/scene within a job: flag a file whose U or V differs more than {{4}} from the median of that scene
-- Example from the test: a warm cast moved U from 128.5 to 116.9
-- Twilight and golden-hour shots are warm on purpose: compare them only with each other
+- Per day part + camera: flag U or V more than {{4}} from the median (neutral ~128)
+- Multicam: the same moment from two cameras should match; flag camera pairs whose medians differ more than {{6}}
+- Golden hour, candles, party lights are warm/coloured on purpose: compare like with like
+
+## Audio (vows and speeches are the critical ones)
+
+- Clipped: `astats` Peak level >= {{-0.1}} dBFS AND Flat factor > {{10}} (tested: clean 3.6, clipped 31). 32-bit float recordings: check only the camera audio
+- Too quiet: integrated loudness (`ebur128` I) below {{-35}} LUFS for a speech/vows recording
+- Dropout: `silencedetect=noise=-50dB:d=1` inside ceremony/speeches = RED (tested: a 2 s gap found at exactly 3.0-5.0 s)
+- No audio track on a ceremony/speeches camera that should have one = RED
+- Wind/handling noise: flag by ear only (ORANGE "listen")
+
+## Coverage (multicam)
+
+- Per camera during ceremonie and speeches (times from the brief): a gap between one clip's end and the next clip's start longer than {{3}} s = ORANGE; longer than {{30}} s while no other camera covers it = RED
+- Clips that stop at ~4 GB or ~29:59, or overheating stops: list them
 
 ## Integrity
 
-- Hash differs from manifest.csv = RED (copy damaged or file changed)
-- ffprobe can't open the file, or ffmpeg decode prints errors = RED
-- 0-byte file, or a clip much shorter than its file size suggests = RED
-- Missing sidecar that the gear table says should exist = ORANGE
+- Hash differs from manifest.csv = RED; ffprobe can't open, or decode prints errors = RED; 0-byte = RED
+- Slot 2 differs from slot 1 = ORANGE (tell me which files)
+- Missing sidecar per gear.md = ORANGE
 
-## Consistency within a job (ORANGE unless noted)
+## Consistency (ORANGE unless noted)
 
-- Frame rate differs from the house standard and is not slow motion by intent
-- Mixed resolution, codec or bit depth for the same camera
-- Mixed colour profiles (log and normal) for the same camera in one job
-- Camera/drone clocks more than {{2}} min apart (compare first file times)
-- Photos: mixed white-balance mode or picture profile within one room
+- Frame rate not the house standard and not slow motion by intent
+- Mixed resolution/codec/profile per camera within one day part
+- Clocks more than {{2}} s apart between cameras/recorders (compare a shared moment, e.g. the kiss or a clap), more than {{2}} min = RED for the photo merge
